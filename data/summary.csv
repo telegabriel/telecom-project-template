@@ -1,0 +1,4 @@
+group,sort_value,value_label,chart_label,ratio_label,note
+Market A,40,40%,40% coverage (sample),130%,Sample note: leader and source
+Market B,25,25%,25% coverage (sample),55%,Sample note: leader and source
+Market C,5,5%,5% coverage (sample),30%,Sample note: leader and source

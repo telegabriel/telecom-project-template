@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Project title] – Gabriel Alcedo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a network-strategy brief: finding first, then evidence, then where to invest.
+   IDEA: a planner's city scorecard: each metro measured twice, phone vs home line, same month.
+   PICTURE: per-metro dumbbells (mobile vs fixed) grouped by market, beside each market's 5G availability.
+   COLOUR and TYPE: Gabriel's navy for fixed, amber for mobile, teal where mobile wins; Inter.
+   LAYOUT: title + 3 figures, main chart, market scorecard, dense-urban operator gaps, opportunities, method, sources. */
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0f1620);--ink:light-dark(#16202c,#e8edf3);--mut:light-dark(#5d6b7b,#9aa8b8);--line:light-dark(#e3e8ee,#253242);--soft:light-dark(#f4f6f9,#17212d);--fix:light-dark(#1F3A5F,#7fa6d6);--mob:#E9A23B;--ok:light-dark(#1f8a7e,#4cc3b4);--bad:light-dark(#b4492f,#f08a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:0 0 14px;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:22px;line-height:1.25;margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--mut);font-size:15px;margin:0 0 14px;max-width:75ch}
+.lede{font-size:18px;color:var(--mut);max-width:72ch;margin:0}
+.by{font-size:14px;color:var(--mut);margin:0 0 18px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.kpi{background:var(--soft);border-radius:14px;padding:16px 18px}
+.kpi b{display:block;font-size:clamp(24px,3vw,32px);line-height:1.15}
+.kpi span{font-size:14px;color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--mut);margin:0 0 10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+.grp{margin-top:14px}
+.gh{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;color:var(--mut);border-bottom:2px solid var(--line);padding-bottom:4px}
+.gh span:last-child{font-weight:600}
+.row{display:grid;grid-template-columns:130px minmax(0,1fr) 92px;align-items:center;height:36px;border-bottom:1px solid var(--line)}
+.row .c{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .r{font-size:13px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.trk{position:relative;height:100%}
+.bar{position:absolute;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:var(--line)}
+.d{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid var(--bg)}
+.d.f{background:var(--fix)}.d.m{background:var(--mob)}.d.na{background:var(--bg);border:2px dashed var(--fix)}
+.win .r{color:var(--ok)}.win .bar{background:color-mix(in srgb,var(--ok) 45%,transparent)}
+.axis{display:grid;grid-template-columns:130px minmax(0,1fr) 92px;font-size:12px;color:var(--mut);margin-top:6px}
+.axis .t{position:relative;height:16px}.axis .t span{position:absolute;transform:translateX(-50%)}
+.note{font-size:14px;color:var(--mut)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:11px 10px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meter{display:inline-block;width:70px;height:8px;border-radius:4px;background:var(--line);vertical-align:middle;margin-right:8px;position:relative;overflow:hidden}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--ok)}
+.lo{color:var(--bad);font-weight:700}
+.alt{background:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--bg);border-radius:14px;padding:16px 18px;border:1px solid var(--line)}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;font-size:15px;color:var(--mut)}
+.rank{display:inline-block;min-width:26px;height:26px;border-radius:50%;background:var(--fix);color:var(--bg);font-weight:700;font-size:13px;text-align:center;line-height:26px;margin-right:8px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+ul{padding-left:20px;margin:8px 0}li{margin:6px 0}
+.src li{font-size:14px}.src a{color:var(--fix)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-120%);opacity:0;transition:opacity .15s;z-index:5}
+@media(max-width:760px){.kpis,.cards,.cols{grid-template-columns:1fr}.row,.axis{grid-template-columns:96px minmax(0,1fr) 70px}.row .c{font-size:13px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:600}.stack td:empty{display:none}}
+html,body{display:block!important;width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important}.gx-root{display:block;width:100%}</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body><div class="gx-root">
+<!-- 1. KEY FINDING: the problem and the answer in one screen -->
+<section class="band"><div class="wrap">
+  <p class="by">Gabriel Alcedo · [Analysis type] · Data: [main source], [month year]</p>
+  <h1>[Headline that states the finding, not the topic]</h1>
+  <p class="lede">[2–3 sentences: the problem, what you compared, and what you found. Write for a busy executive.]</p>
+  <div class="kpis">
+    <div class="kpi"><b>[1.4×]</b><span>[what the number means, with its context]</span></div>
+    <div class="kpi"><b>[3.7–4.0×]</b><span>[second proof point]</span></div>
+    <div class="kpi"><b>[256 Mbps]</b><span>[third proof point]</span></div>
+  </div>
+</div></section>
+
+<!-- 2. MAIN CHART: rows from data/rows.csv, groups from data/groups.csv -->
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>[Chart title with units]</h2>
+  <p class="sub">[Scope: which places, which period. What the right-hand column means.]</p>
+  <div class="legend"><span><i style="background:var(--fix)"></i>[Metric B]</span><span><i style="background:var(--mob)"></i>[Metric A]</span><span><i style="background:var(--ok)"></i>[A higher than B]</span></div>
+  <div id="chart"></div>
+  <div class="axis"><span></span><div class="t" id="ticks"></div><span></span></div>
+  <p class="note">[Gaps in the data and how they're shown.] Hover or tap a row for values.</p>
+</div></section>
+
+<!-- 3. SCORECARD TABLE: data/groups.csv -->
+<section class="band alt"><div class="wrap">
+  <h2>[Scorecard title]</h2>
+  <p class="sub">[Define each column in one line.]</p>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th>[Group]</th><th>[Measure]</th><th class="n">[A ÷ B]</th><th>[Leader / note]</th></tr></thead>
+    <tbody id="score"></tbody>
+  </table>
+  </div>
+  <p class="note">[Source and caveats for this table.]</p>
+</div></section>
+
+<!-- 4. DETAIL TABLE: data/detail.csv (leader vs laggard) -->
+<section class="band"><div class="wrap">
+  <h2>[Detail title, e.g. leader vs laggard by city]</h2>
+  <p class="sub">[Why the averages hide this.]</p>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th>[Place]</th><th>Leader</th><th class="n">Leader value</th><th>Laggard</th><th class="n">Laggard value</th></tr></thead>
+    <tbody id="ops"></tbody>
+  </table>
+  </div>
+  <p class="note">[Method differences; never mix sources in one comparison.]</p>
+</div></section>
+
+<!-- 5. SO WHAT: business outcome, ranked -->
+<section class="band alt"><div class="wrap">
+  <h2>[Where to act first]</h2>
+  <div class="cards">
+    <div class="card"><h3><span class="rank">1</span>[Opportunity]</h3><p>[Evidence → action → outcome: revenue, cost saving, time, or better decision.]</p></div>
+    <div class="card"><h3><span class="rank">2</span>[Opportunity]</h3><p>[…]</p></div>
+    <div class="card"><h3><span class="rank">3</span>[Opportunity]</h3><p>[…]</p></div>
+    <div class="card"><h3><span class="rank">4</span>[Opportunity]</h3><p>[…]</p></div>
+  </div>
+</div></section>
+
+<!-- 6. METHOD AND SOURCES: credibility -->
+<section class="band"><div class="wrap cols">
+  <div>
+    <h2>Method and caveats</h2>
+    <p class="note"><b>[Comparison rule.]</b> [How you made it like for like.]</p>
+    <p class="note"><b>Not like for like everywhere.</b> [Known biases.]</p>
+    <p class="note"><b>Next level.</b> [The natural follow-up analysis.]</p>
+  </div>
+  <div>
+    <h2>Sources</h2>
+    <ul class="src">
+      <li>[Publisher], <a href="https://example.com">[Report title]</a>, [date]</li>
+    </ul>
+    <p class="note">[Attribution terms required by the data owner.]</p>
+  </div>
+</div></section>
+<div class="tip" id="tip"></div>
+<script>
+{
+/*DATA rows*/const rows=[["Market A", "City 1", 320, 250], ["Market A", "City 2", 300, 240], ["Market B", "City 3", 120, 210], ["Market B", "City 4", 100, null], ["Market C", "City 5", 60, 200], ["Market C", "City 6", 55, 190]];/*END rows*/
+/*DATA summary*/const summary=[["Market A", 40, "40%", "40% coverage (sample)", "130%", "Sample note: leader and source"], ["Market B", 25, "25%", "25% coverage (sample)", "55%", "Sample note: leader and source"], ["Market C", 5, "5%", "5% coverage (sample)", "30%", "Sample note: leader and source"]];/*END summary*/
+/*DATA detail*/const detail=[["City 1", "Operator X", 75.0, "Operator Y", 25.0], ["City 3", "Operator Z", 60.0, "Operator X", 20.0]];/*END detail*/
+const groups=summary.map(([k,,,g5])=>({k,g5,rows:rows.filter(r=>r[0]===k).map(([,c,m,f])=>[c,m,f])}));
+const MAX=Math.ceil(Math.max(...rows.flatMap(r=>[r[2],r[3]]).filter(v=>v!=null))*1.04/50)*50,p=v=>(v/MAX*100).toFixed(2);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('chart').innerHTML=groups.map(g=>`<div class="grp"><div class="gh"><span>${esc(g.k)}</span><span>${esc(g.g5)}</span></div>`+g.rows.map(([c,m,f])=>{
+  if(f==null)return `<div class="row" data-t="${esc(c)}: A ${m.toFixed(0)} · B not published"><div class="c">${esc(c)}</div><div class="trk"><div class="d m" style="left:${p(m)}%"></div></div><div class="r">B n/a</div></div>`;
+  const lo=Math.min(m,f),hi=Math.max(m,f),pct=Math.round(m/f*100);
+  return `<div class="row${m>f?' win':''}" data-t="${esc(c)}: A ${m.toFixed(0)} · B ${f.toFixed(0)}"><div class="c">${esc(c)}</div><div class="trk"><div class="bar" style="left:${p(lo)}%;width:${(p(hi)-p(lo)).toFixed(2)}%"></div><div class="d f" style="left:${p(f)}%"></div><div class="d m" style="left:${p(m)}%"></div></div><div class="r">${pct}%</div></div>`}).join('')+`</div>`).join('');
+document.getElementById('ticks').innerHTML=(()=>{const st=[1,2,5,10,20,25,50,100,200,250,500,1000,2000,5000].find(x=>MAX/x<=5)||10000;const a=[];for(let t=0;t<MAX;t+=st)a.push(t);return a})().map(t=>`<span style="left:${p(t)}%">${t}</span>`).join('');
+const score=summary.map(([k,v,t,,u,o])=>[k,v,t,u,o]);
+document.getElementById('score').innerHTML=score.map(([k,v,t,u,o])=>`<tr><td><b>${esc(k)}</b></td><td><span class="meter"><i style="width:${Math.min(100,v)}%"></i></span>${esc(t)}</td><td class="n${u!=='n/a'&&parseInt(u)<40?' lo':''}">${esc(u)}</td><td>${esc(o)}</td></tr>`).join('');
+const ops=detail;
+document.getElementById('ops').innerHTML=ops.map(([r,l,lv,g,gv])=>`<tr><td><b>${esc(r)}</b></td><td>${esc(l)}</td><td class="n">${lv.toFixed(1)}%</td><td>${esc(g)}</td><td class="n lo">${gv.toFixed(1)}%</td></tr>`).join('');
+const tip=document.getElementById('tip'),ch=document.getElementById('chart');
+const show=(r,x,y)=>{tip.textContent=r.dataset.t;tip.style.left=x+'px';tip.style.top=(y+window.scrollY)+'px';tip.style.opacity=1};
+ch.addEventListener('mousemove',e=>{const r=e.target.closest('.row');if(r)show(r,e.clientX,e.clientY);else tip.style.opacity=0});
+ch.addEventListener('mouseleave',()=>tip.style.opacity=0);
+ch.addEventListener('click',e=>{const r=e.target.closest('.row');if(r){const b=r.getBoundingClientRect();show(r,b.left+b.width/2,b.top)}});
+}
+</script>
+</div></body>
+</html>
